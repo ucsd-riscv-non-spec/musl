@@ -6,6 +6,16 @@
 
 #define UNGET 8
 
+#ifdef MUSL_NS_OPT
+/* Marks a test that combines several conditions with & so that the
+ * compiler keeps it as one branch instead of one branch per condition. */
+#ifdef __clang__
+#define ONE_BRANCH(x) __builtin_unpredictable(x)
+#else
+#define ONE_BRANCH(x) (x)
+#endif
+#endif
+
 #define FFINALLOCK(f) ((f)->lock>=0 ? __lockfile((f)) : 0)
 #define FLOCK(f) int __need_unlock = ((f)->lock>=0 ? __lockfile((f)) : 0)
 #define FUNLOCK(f) do { if (__need_unlock) __unlockfile((f)); } while (0)

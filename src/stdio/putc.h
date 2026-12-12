@@ -16,6 +16,12 @@ static int locking_putc(int c, FILE *f)
 static inline int do_putc(int c, FILE *f)
 {
 	int l = f->lock;
+#ifdef MUSL_NS_OPT
+	/* Unlocked stream, room in the buffer, not a line-buffered newline:
+	 * one test */
+	if (ONE_BRANCH((l < 0) & ((unsigned char)c != f->lbf) & (f->wpos != f->wend)))
+		return *f->wpos++ = (unsigned char)c;
+#endif
 	if (l < 0 || l && (l & ~MAYBE_WAITERS) == __pthread_self()->tid)
 		return putc_unlocked(c, f);
 	return locking_putc(c, f);

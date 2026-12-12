@@ -4,6 +4,16 @@
 
 void *memcpy(void *restrict dest, const void *restrict src, size_t n)
 {
+#if defined(__riscv) && defined(MUSL_NS_OPT)
+	unsigned char * restrict d = dest;
+	const unsigned char * restrict s = src;
+	for (; n >= 4; n -= 4) {
+		*(uint32_t *)(d) = *(uint32_t *)(s);
+		d += 4; s += 4;
+	}
+	for (; n; n--) *d++ = *s++;
+	return dest;
+#else
 	unsigned char *d = dest;
 	const unsigned char *s = src;
 
@@ -121,4 +131,5 @@ void *memcpy(void *restrict dest, const void *restrict src, size_t n)
 
 	for (; n; n--) *d++ = *s++;
 	return dest;
+#endif
 }
