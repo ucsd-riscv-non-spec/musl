@@ -11,7 +11,7 @@
 __syscall_cp_asm:
 __cp_begin:
 	lw t0, 0(a0)
-#ifdef MUSL_NS_PB
+#ifdef __riscv_non_spec
 
 	bmovs b0, .bnez
 	bmovt b0, __cp_cancel

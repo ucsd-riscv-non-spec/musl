@@ -8,7 +8,7 @@ static inline void a_barrier()
 static inline int a_cas(volatile int *p, int t, int s)
 {
 	int old, tmp;
-#ifdef MUSL_NS_PB
+#ifdef __riscv_non_spec
 	__asm__ __volatile__ (
 		"	bmovs b30, 2f\n"
 		"	bmovs b31, 3f\n"
