@@ -164,9 +164,9 @@ static void introsort(unsigned char *base, size_t nel, size_t width,
 		i = base;
 		j = pivot - width;
 		for (;;) {
-			while (cmp(i, pivot, arg) < 0)
+			while (i < pivot && cmp(i, pivot, arg) < 0)
 				i += width;
-			while (cmp(j, pivot, arg) > 0)
+			while (j > base && cmp(j, pivot, arg) > 0)
 				j -= width;
 			if (i >= j)
 				break;
@@ -267,9 +267,9 @@ static void introsort2(unsigned char *base, size_t nel, size_t width,
 		i = base;
 		j = pivot - width;
 		for (;;) {
-			while (cmp(i, pivot) < 0)
+			while (i < pivot && cmp(i, pivot) < 0)
 				i += width;
-			while (cmp(j, pivot) > 0)
+			while (j > base && cmp(j, pivot) > 0)
 				j -= width;
 			if (i >= j)
 				break;
