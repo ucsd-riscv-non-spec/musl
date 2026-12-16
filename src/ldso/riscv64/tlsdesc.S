@@ -6,7 +6,7 @@ __tlsdesc_static:
 	ld a0,8(a0)
 #ifdef __riscv_non_spec
 	bmovs b0, .__tlsdesc_static_jr_t0
-	bmovt b0, t0, 0
+	bmovtr b0, t0
 .__tlsdesc_static_jr_t0:
 	pb b0
 #else
@@ -38,7 +38,7 @@ __tlsdesc_dynamic:
 	add sp,sp,16
 #ifdef __riscv_non_spec
 	bmovs b0, .__tlsdesc_dynamic_jr_t0
-	bmovt b0, t0, 0
+	bmovtr b0, t0
 .__tlsdesc_dynamic_jr_t0:
 	pb b0
 #else
